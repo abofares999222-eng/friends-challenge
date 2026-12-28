@@ -2,145 +2,238 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>باركود — عالم التحدي للأصدقاء</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة باركود PDF — عالم التحدي للأصدقاء</title>
 <style>
+  @page{
+    size:A4 portrait;
+    margin:10mm;
+  }
   *{box-sizing:border-box}
-  body{
-    margin:0;padding:16px;background:#fff;color:#000;
-    font-family:Tahoma,Arial,sans-serif;text-align:center;
-    padding-bottom:max(20px, env(safe-area-inset-bottom));
+  html,body{
+    margin:0;padding:0;background:#ffffff;color:#000000;
+    font-family:Tahoma,Arial,sans-serif;direction:rtl;
   }
-  .sheet{
-    max-width:540px;margin:0 auto;
-    border:3.5px solid #000;border-radius:18px;padding:22px 18px;
-    background:#fff;
+  .page{
+    width:190mm;min-height:270mm;margin:0 auto;
+    border:3.5px solid #000000;border-radius:10mm;
+    padding:12mm 12mm 9mm;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:#ffffff;page-break-after:avoid;break-after:avoid;
   }
-  h1{margin:0 0 6px;font-size:25px;font-weight:900}
-  p{margin:0 0 14px;font-size:14px;font-weight:800}
-  .qr-link{
-    display:inline-flex;align-items:center;justify-content:center;
-    text-decoration:none;color:#000;
-    border:3px solid #000;border-radius:16px;padding:16px;
-    background:#fff;min-width:292px;min-height:292px;
+  .ribbon{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border-bottom:3px solid #000000;padding-bottom:6mm;
   }
-  .qr-link canvas,.qr-link img{display:block;width:260px;height:260px}
-  .url-box{
-    margin-top:14px;padding:11px 12px;border:2.5px solid #000;
-    border-radius:12px;font-size:13px;font-weight:900;
+  .brand-title{
+    font-size:28px;font-weight:900;line-height:1.2;color:#000000;
+  }
+  .brand-sub{
+    font-size:13px;font-weight:800;color:#111111;margin-top:2mm;
+  }
+  .badge{
+    border:2.5px solid #000000;border-radius:999px;
+    padding:5px 14px;font-size:12px;font-weight:900;
+    white-space:nowrap;background:#f8fafc;color:#000000;
+  }
+  .hero{
+    text-align:center;margin:6mm 0 4mm;
+  }
+  .hero-lead{
+    font-size:16px;font-weight:900;color:#000000;margin:0 0 6mm;
+  }
+  .qr-frame{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    border:3.5px solid #000000;border-radius:8mm;padding:7mm 8mm 5mm;
+    background:#ffffff;text-decoration:none;color:#000000;
+    box-shadow:0 6px 0 #000000;
+  }
+  .qr-frame canvas,.qr-frame img{
+    width:74mm;height:74mm;display:block;
+  }
+  .qr-tap{
+    margin-top:4mm;font-size:13px;font-weight:900;
+    border-top:2px dashed #000000;padding-top:3mm;width:100%;
+  }
+  .url-card{
+    margin:6mm auto 0;max-width:162mm;
+    border:2.5px solid #000000;border-radius:5mm;
+    padding:4mm 5mm;text-align:center;background:#f8fafc;
+  }
+  .url-card a{
+    color:#000000;text-decoration:underline;text-underline-offset:3px;
+    font-size:13.5px;font-weight:900;
     direction:ltr;unicode-bidi:isolate;word-break:break-all;
   }
-  .url-box a{color:#000;text-decoration:none}
-  .hint{margin-top:10px;font-size:12px;font-weight:900}
-  .status{margin-top:8px;font-size:12px;font-weight:800;min-height:18px}
-  .actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .btn{
-    border:2.5px solid #000;border-radius:12px;padding:10px 16px;
-    font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;
-    background:#000;color:#fff;text-decoration:none;
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm;
   }
-  .btn.alt{background:#fff;color:#000}
+  .feat{
+    border:2.2px solid #000000;border-radius:4mm;padding:4mm 3.5mm;
+    text-align:center;background:#ffffff;
+  }
+  .feat-t{font-size:13px;font-weight:900;color:#000000;margin-bottom:1.5mm}
+  .feat-d{font-size:11.5px;font-weight:700;color:#111111;line-height:1.45}
+  .admin-note{
+    margin-top:5mm;text-align:center;font-size:11.5px;font-weight:800;color:#000000;
+  }
+  .foot{
+    margin-top:4mm;padding-top:4mm;border-top:2.5px solid #000000;
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:12px;font-weight:800;color:#000000;
+  }
+  .toolbar{
+    max-width:190mm;margin:12px auto;display:flex;gap:10px;
+    justify-content:center;flex-wrap:wrap;
+  }
+  .btn{
+    border:2.5px solid #000000;border-radius:10px;padding:9px 18px;
+    font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;
+    background:#000000;color:#ffffff;text-decoration:none;
+  }
+  .btn.sec{background:#ffffff;color:#000000}
+  .status{
+    text-align:center;font-size:12px;font-weight:900;margin-bottom:8px;
+  }
+  @media screen and (max-width:760px){
+    body{padding:10px}
+    .page{width:100%;min-height:auto;border-radius:18px;padding:18px 14px}
+    .ribbon{flex-direction:column;align-items:flex-start}
+    .brand-title{font-size:22px}
+    .qr-frame canvas,.qr-frame img{width:220px;height:220px}
+    .features{grid-template-columns:1fr}
+  }
   @media print{
-    @page{size:A4 portrait;margin:10mm}
-    body{padding:0}
-    .actions,.status{display:none}
-    .sheet{border:3px solid #000}
+    .toolbar,.status{display:none!important}
+    .page{box-shadow:none}
   }
 </style>
 </head>
 <body>
-  <div class="sheet">
-    <h1>عالم التحدي للأصدقاء</h1>
-    <p>وجّه كاميرا أي جهاز لمسح الباركود أو انقر عليه لفتح اللعبة مباشرة</p>
+  <div class="status" id="statusBar">جاري تجهيز الباركود...</div>
 
-    <a class="qr-link" id="qrLink" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer" aria-label="فتح عالم التحدي للأصدقاء">
-      <canvas id="qrCanvas" width="260" height="260"></canvas>
-    </a>
+  <div class="page">
+    <div>
+      <div class="ribbon">
+        <div>
+          <div class="brand-title">عالم التحدي للأصدقاء</div>
+          <div class="brand-sub">بطاقة وصول سريعة • ١٠ ألعاب في الحساب واللغة العربية والإنجليزية</div>
+        </div>
+        <div class="badge">صفحة PDF واحدة</div>
+      </div>
 
-    <div class="url-box">
-      <a href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">
-        https://abofares999222-eng.github.io/friends-challenge/
-      </a>
+      <div class="hero">
+        <p class="hero-lead">وجّه كاميرا أي جهاز لمسح الباركود أو انقر عليه لفتح اللعبة مباشرة</p>
+
+        <a class="qr-frame" id="qrLink" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">
+          <canvas id="qrCanvas" width="320" height="320"></canvas>
+          <div class="qr-tap">انقر هنا لفتح «عالم التحدي للأصدقاء»</div>
+        </a>
+
+        <div class="url-card">
+          <a href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">
+            https://abofares999222-eng.github.io/friends-challenge/
+          </a>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <div class="feat-t">توافق شامل</div>
+          <div class="feat-d">آيفون، أندرويد، آيباد، والكمبيوتر</div>
+        </div>
+        <div class="feat">
+          <div class="feat-t">تقدم مستقل</div>
+          <div class="feat-d">حفظ خاص لكل صديق ومقياس ٤ أيام</div>
+        </div>
+        <div class="feat">
+          <div class="feat-t">حبر واضح</div>
+          <div class="feat-d">إطار داكن عالي التباين للطباعة</div>
+        </div>
+      </div>
+
+      <div class="admin-note">رمز إدارة الشركة الجديد: 749281</div>
     </div>
 
-    <div class="hint">يعمل على الآيفون، أندرويد، الآيباد، والكمبيوتر • قابل للنقر والطباعة</div>
-    <div class="status" id="statusTxt"></div>
-
-    <div class="actions">
-      <button class="btn" type="button" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-      <button class="btn alt" type="button" id="btnCopy">📋 نسخ الرابط</button>
-      <a class="btn alt" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">فتح الرابط</a>
+    <div class="foot">
+      <span>إعداد: عيسى الحربي</span>
+      <span>مستودع: friends-challenge</span>
     </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" onclick="window.print()">🖨️ حفظ / طباعة PDF (صفحة واحدة)</button>
+    <button class="btn sec" type="button" id="btnCopy">📋 نسخ الرابط</button>
+    <a class="btn sec" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">فتح التطبيق</a>
   </div>
 
 <script>
 (function(){
   var TARGET_URL = "https://abofares999222-eng.github.io/friends-challenge/";
   var canvas = document.getElementById("qrCanvas");
-  var statusTxt = document.getElementById("statusTxt");
+  var statusBar = document.getElementById("statusBar");
 
-  function drawFallbackBadge(){
+  function drawFallback(){
     var ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+    ctx.lineWidth = 8;
+    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
     ctx.fillStyle = "#000000";
-    ctx.font = "900 18px Tahoma, Arial, sans-serif";
+    ctx.font = "900 22px Tahoma, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("انقر هنا لفتح اللعبة", canvas.width / 2, canvas.height / 2 - 8);
-    ctx.font = "700 12px Arial, sans-serif";
-    ctx.fillText("friends-challenge", canvas.width / 2, canvas.height / 2 + 18);
+    ctx.fillText("انقر للفتح المباشر", canvas.width / 2, canvas.height / 2 - 6);
+    ctx.font = "700 14px Arial, sans-serif";
+    ctx.fillText("friends-challenge", canvas.width / 2, canvas.height / 2 + 24);
   }
 
-  function tryExternalQr(){
+  function tryExternal(){
     var img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = function(){
       var ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      statusTxt.textContent = "✓ الباركود جاهز للمسح والنقر";
+      statusBar.textContent = "✓ الباركود جاهز للمسح والنقر والتصدير إلى PDF";
     };
     img.onerror = function(){
-      drawFallbackBadge();
-      statusTxt.textContent = "تعذّر تحميل صورة الباركود بدون إنترنت — الرابط بالأسفل يعمل مباشرة";
+      drawFallback();
+      statusBar.textContent = "الرابط القابل للنقر جاهز — لم يتم تحميل صورة QR بدون إنترنت";
     };
-    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=520x520&ecc=M&margin=12&data=" + encodeURIComponent(TARGET_URL);
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=640x640&ecc=M&margin=12&data=" + encodeURIComponent(TARGET_URL);
   }
 
-  var script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
-  script.onload = function(){
+  var lib = document.createElement("script");
+  lib.src = "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+  lib.onload = function(){
     if(window.QRCode && typeof window.QRCode.toCanvas === "function"){
       window.QRCode.toCanvas(canvas, TARGET_URL, {
-        width: 260,
+        width: 320,
         margin: 2,
         errorCorrectionLevel: "M",
         color: { dark: "#000000", light: "#ffffff" }
       }, function(err){
-        if(err){ tryExternalQr(); }
-        else { statusTxt.textContent = "✓ الباركود جاهز للمسح والنقر"; }
+        if(err) tryExternal();
+        else statusBar.textContent = "✓ الباركود جاهز للمسح والنقر والتصدير إلى PDF";
       });
     }else{
-      tryExternalQr();
+      tryExternal();
     }
   };
-  script.onerror = tryExternalQr;
-  document.head.appendChild(script);
+  lib.onerror = tryExternal;
+  document.head.appendChild(lib);
 
   document.getElementById("btnCopy").onclick = function(){
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(TARGET_URL).then(function(){
-        statusTxt.textContent = "✓ تم نسخ الرابط";
+        statusBar.textContent = "✓ تم نسخ الرابط";
       }).catch(function(){
-        statusTxt.textContent = TARGET_URL;
+        statusBar.textContent = TARGET_URL;
       });
     }else{
-      statusTxt.textContent = TARGET_URL;
+      statusBar.textContent = TARGET_URL;
     }
   };
 })();
