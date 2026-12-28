@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>باركود — عالم التحدي للأصدقاء</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:16px;background:#fff;color:#000;
+    font-family:Tahoma,Arial,sans-serif;text-align:center;
+    padding-bottom:max(20px, env(safe-area-inset-bottom));
+  }
+  .sheet{
+    max-width:540px;margin:0 auto;
+    border:3.5px solid #000;border-radius:18px;padding:22px 18px;
+    background:#fff;
+  }
+  h1{margin:0 0 6px;font-size:25px;font-weight:900}
+  p{margin:0 0 14px;font-size:14px;font-weight:800}
+  .qr-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    text-decoration:none;color:#000;
+    border:3px solid #000;border-radius:16px;padding:16px;
+    background:#fff;min-width:292px;min-height:292px;
+  }
+  .qr-link canvas,.qr-link img{display:block;width:260px;height:260px}
+  .url-box{
+    margin-top:14px;padding:11px 12px;border:2.5px solid #000;
+    border-radius:12px;font-size:13px;font-weight:900;
+    direction:ltr;unicode-bidi:isolate;word-break:break-all;
+  }
+  .url-box a{color:#000;text-decoration:none}
+  .hint{margin-top:10px;font-size:12px;font-weight:900}
+  .status{margin-top:8px;font-size:12px;font-weight:800;min-height:18px}
+  .actions{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    border:2.5px solid #000;border-radius:12px;padding:10px 16px;
+    font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;
+    background:#000;color:#fff;text-decoration:none;
+  }
+  .btn.alt{background:#fff;color:#000}
+  @media print{
+    @page{size:A4 portrait;margin:10mm}
+    body{padding:0}
+    .actions,.status{display:none}
+    .sheet{border:3px solid #000}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>عالم التحدي للأصدقاء</h1>
+    <p>وجّه كاميرا أي جهاز لمسح الباركود أو انقر عليه لفتح اللعبة مباشرة</p>
+
+    <a class="qr-link" id="qrLink" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer" aria-label="فتح عالم التحدي للأصدقاء">
+      <canvas id="qrCanvas" width="260" height="260"></canvas>
+    </a>
+
+    <div class="url-box">
+      <a href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">
+        https://abofares999222-eng.github.io/friends-challenge/
+      </a>
+    </div>
+
+    <div class="hint">يعمل على الآيفون، أندرويد، الآيباد، والكمبيوتر • قابل للنقر والطباعة</div>
+    <div class="status" id="statusTxt"></div>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn alt" type="button" id="btnCopy">📋 نسخ الرابط</button>
+      <a class="btn alt" href="https://abofares999222-eng.github.io/friends-challenge/" target="_blank" rel="noopener noreferrer">فتح الرابط</a>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var TARGET_URL = "https://abofares999222-eng.github.io/friends-challenge/";
+  var canvas = document.getElementById("qrCanvas");
+  var statusTxt = document.getElementById("statusTxt");
+
+  function drawFallbackBadge(){
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+    ctx.fillStyle = "#000000";
+    ctx.font = "900 18px Tahoma, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("انقر هنا لفتح اللعبة", canvas.width / 2, canvas.height / 2 - 8);
+    ctx.font = "700 12px Arial, sans-serif";
+    ctx.fillText("friends-challenge", canvas.width / 2, canvas.height / 2 + 18);
+  }
+
+  function tryExternalQr(){
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function(){
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      statusTxt.textContent = "✓ الباركود جاهز للمسح والنقر";
+    };
+    img.onerror = function(){
+      drawFallbackBadge();
+      statusTxt.textContent = "تعذّر تحميل صورة الباركود بدون إنترنت — الرابط بالأسفل يعمل مباشرة";
+    };
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=520x520&ecc=M&margin=12&data=" + encodeURIComponent(TARGET_URL);
+  }
+
+  var script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+  script.onload = function(){
+    if(window.QRCode && typeof window.QRCode.toCanvas === "function"){
+      window.QRCode.toCanvas(canvas, TARGET_URL, {
+        width: 260,
+        margin: 2,
+        errorCorrectionLevel: "M",
+        color: { dark: "#000000", light: "#ffffff" }
+      }, function(err){
+        if(err){ tryExternalQr(); }
+        else { statusTxt.textContent = "✓ الباركود جاهز للمسح والنقر"; }
+      });
+    }else{
+      tryExternalQr();
+    }
+  };
+  script.onerror = tryExternalQr;
+  document.head.appendChild(script);
+
+  document.getElementById("btnCopy").onclick = function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(TARGET_URL).then(function(){
+        statusTxt.textContent = "✓ تم نسخ الرابط";
+      }).catch(function(){
+        statusTxt.textContent = TARGET_URL;
+      });
+    }else{
+      statusTxt.textContent = TARGET_URL;
+    }
+  };
+})();
+</script>
+</body>
+</html>
